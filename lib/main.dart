@@ -1,11 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:myapp/login.dart';
 
 void main() {
   runApp(const MaterialApp(
     debugShowCheckedModeBanner: false,
-    home: HomePage(),
+    home: LoginPage(),
   ));
 }
 
@@ -21,9 +22,10 @@ class HomePage extends StatelessWidget {
               height: MediaQuery.of(context).size.height,
               padding: EdgeInsets.symmetric(horizontal: 40, vertical: 50),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: <Widget>[
                   const Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: <Widget>[
                       Text(
                         "Welcome",
@@ -64,9 +66,10 @@ class HomePage extends StatelessWidget {
                               ))),
                       SizedBox(height: 20),
                       Container(
-                        decoration:  BoxDecoration(
+                        padding: EdgeInsets.only(top: 3, left: 3),
+                        decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(50),
-                            border:const Border(
+                            border: const Border(
                                 bottom: BorderSide(color: Colors.black),
                                 top: BorderSide(color: Colors.black),
                                 left: BorderSide(color: Colors.black),
