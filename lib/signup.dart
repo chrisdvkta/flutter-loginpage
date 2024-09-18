@@ -34,6 +34,19 @@ class SignupPage extends StatelessWidget {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: <Widget>[
+                        FadeInUp(
+                          duration: Duration(milliseconds: 1300),
+                          child: Container(
+                            height: MediaQuery.of(context).size.height / 8,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: AssetImage('assets/loginBackground.png'),
+                                fit: BoxFit.fitHeight,
+                              ),
+                            ),
+                          ),
+                        ),
                         Text(
                           "Sign Up ",
                           style: TextStyle(
@@ -42,15 +55,18 @@ class SignupPage extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 40),
-                        Text(
-                          "Create an account",
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: Colors.grey,
+                        FadeInUp(
+                          duration: Duration(milliseconds: 1400),
+                          child: Text(
+                            "Create an account",
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: Colors.grey,
+                            ),
                           ),
                         ),
                         FadeInUp(
-                          duration: Duration(milliseconds: 1000),
+                          duration: Duration(milliseconds: 1200),
                           child: Padding(
                             padding: EdgeInsets.symmetric(
                               horizontal: 40,
@@ -58,10 +74,16 @@ class SignupPage extends StatelessWidget {
                             ),
                             child: Column(
                               children: <Widget>[
-                                makeInput(label: "Email"),
-                                makeInput(label: "Password", obscureText: true),
+                                makeInput(
+                                    label: "Email",
+                                    placeholder: "Enter your email"),
+                                makeInput(
+                                    label: "Password",
+                                    placeholder: "Enter your password",
+                                    obscureText: true),
                                 makeInput(
                                     label: "Confirm Password",
+                                    placeholder: "Type your password again",
                                     obscureText: true),
                               ],
                             ),
@@ -76,23 +98,20 @@ class SignupPage extends StatelessWidget {
                             child: Container(
                               padding: EdgeInsets.only(top: 3, left: 3),
                               decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(50),
-                                  border: const Border(
-                                      bottom: BorderSide(color: Colors.black),
-                                      top: BorderSide(color: Colors.black),
-                                      left: BorderSide(color: Colors.black),
-                                      right: BorderSide(color: Colors.black))),
+                                borderRadius: BorderRadius.circular(50),
+                              ),
                               child: MaterialButton(
                                 minWidth: double.infinity,
                                 onPressed: () => {},
                                 height: 60,
-                                color: Colors.greenAccent,
+                                color: Colors.redAccent,
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(50)),
                                 child: const Text(
                                   "Sign up",
                                   style: TextStyle(
+                                    color: Colors.white,
                                     fontWeight: FontWeight.w600,
                                     fontSize: 18,
                                   ),
@@ -129,7 +148,7 @@ class SignupPage extends StatelessWidget {
     );
   }
 
-  Widget makeInput({label, obscureText = false}) {
+  Widget makeInput({label, placeholder, obscureText = false}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -143,10 +162,12 @@ class SignupPage extends StatelessWidget {
           obscureText: obscureText,
           decoration: InputDecoration(
             contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+            hintText: placeholder,
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(color: Colors.grey),
             ),
             border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(70),
               borderSide: BorderSide(color: Colors.grey),
             ),
           ),

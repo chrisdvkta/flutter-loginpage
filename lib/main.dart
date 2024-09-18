@@ -21,6 +21,7 @@ class HomePage extends StatelessWidget {
       body: SafeArea(
           child: Container(
               width: double.infinity,
+              color: Colors.white,
               height: MediaQuery.of(context).size.height,
               padding: EdgeInsets.symmetric(horizontal: 40, vertical: 50),
               child: Column(
@@ -43,7 +44,7 @@ class HomePage extends StatelessWidget {
                       FadeInUp(
                         duration: Duration(milliseconds: 1200),
                         child: Text(
-                          "Identify yourself",
+                          "Create an account or login.",
                           style: TextStyle(color: Colors.grey, fontSize: 15),
                         ),
                       ),
@@ -66,34 +67,34 @@ class HomePage extends StatelessWidget {
                     child: Column(
                       children: [
                         MaterialButton(
-                            minWidth: double.infinity,
-                            onPressed: () => {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => LoginPage(),
-                                    ),
-                                  )
-                                },
-                            height: 60,
-                            shape: RoundedRectangleBorder(
-                                side: const BorderSide(color: Colors.black),
-                                borderRadius: BorderRadius.circular(50)),
-                            child: const Text("Login",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 18,
-                                ))),
+                          color: Colors.redAccent,
+                          minWidth: double.infinity,
+                          onPressed: () => {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => LoginPage(),
+                              ),
+                            )
+                          },
+                          height: 60,
+                          shape: RoundedRectangleBorder(
+                              side: const BorderSide(color: Colors.black),
+                              borderRadius: BorderRadius.circular(50)),
+                          child: const Text(
+                            "Login",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 18,
+                            ),
+                          ),
+                        ),
                         SizedBox(height: 20),
                         Container(
                           padding: EdgeInsets.only(top: 3, left: 3),
                           decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(50),
-                              border: const Border(
-                                  bottom: BorderSide(color: Colors.black),
-                                  top: BorderSide(color: Colors.black),
-                                  left: BorderSide(color: Colors.black),
-                                  right: BorderSide(color: Colors.black))),
+                            borderRadius: BorderRadius.circular(50),
+                          ),
                           child: MaterialButton(
                             minWidth: double.infinity,
                             onPressed: () => {

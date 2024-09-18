@@ -44,11 +44,14 @@ class LoginPage extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 10),
-                      Text(
-                        "Login to your account",
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Colors.grey,
+                      FadeInUp(
+                        duration: Duration(milliseconds: 1200),
+                        child: Text(
+                          "Login to your account",
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Colors.grey,
+                          ),
                         ),
                       ),
                       FadeInUp(
@@ -57,8 +60,13 @@ class LoginPage extends StatelessWidget {
                           padding: EdgeInsets.symmetric(horizontal: 40),
                           child: Column(
                             children: <Widget>[
-                              makeInput(label: "Email"),
-                              makeInput(label: "Password", obscureText: true),
+                              makeInput(
+                                  label: "Email",
+                                  placeholder: "Enter your mail"),
+                              makeInput(
+                                  label: "Password",
+                                  placeholder: "Enter your password",
+                                  obscureText: true),
                             ],
                           ),
                         ),
@@ -70,17 +78,13 @@ class LoginPage extends StatelessWidget {
                           child: Container(
                             padding: EdgeInsets.only(top: 3, left: 3),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(50),
-                                border: const Border(
-                                    bottom: BorderSide(color: Colors.black),
-                                    top: BorderSide(color: Colors.black),
-                                    left: BorderSide(color: Colors.black),
-                                    right: BorderSide(color: Colors.black))),
+                              borderRadius: BorderRadius.circular(50),
+                            ),
                             child: MaterialButton(
                               minWidth: double.infinity,
                               onPressed: () => {},
                               height: 60,
-                              color: Colors.greenAccent,
+                              color: Colors.redAccent,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(50)),
@@ -89,6 +93,7 @@ class LoginPage extends StatelessWidget {
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 18,
+                                  color: Colors.white,
                                 ),
                               ),
                             ),
@@ -100,7 +105,7 @@ class LoginPage extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
-                            Text("Don't have an Account? "),
+                            Text("Don't have an account? "),
                             Text(
                               "Signup",
                               style: TextStyle(
@@ -123,7 +128,7 @@ class LoginPage extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage('assets/background.png'),
+                    image: AssetImage('assets/backgrounddd.png'),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -135,7 +140,7 @@ class LoginPage extends StatelessWidget {
     );
   }
 
-  Widget makeInput({label, obscureText = false}) {
+  Widget makeInput({label, placeholder, obscureText = false}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -149,10 +154,12 @@ class LoginPage extends StatelessWidget {
           obscureText: obscureText,
           decoration: InputDecoration(
             contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+            hintText: placeholder,
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(color: Colors.grey),
             ),
             border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(70),
               borderSide: BorderSide(color: Colors.grey),
             ),
           ),
